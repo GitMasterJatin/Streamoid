@@ -1,0 +1,11 @@
+sku,name,brand,color,mrp,price,quantity
+SKU001,Wireless Headphones,Sony,Black,5000,4500,100
+SKU002,Gaming Mouse,Logitech,Red,2500,2200,50
+SKU003,Bluetooth Speaker,JBL,Blue,8000,7500,25
+SKU004,Smart Watch,Apple,Silver,25000,23000,10
+SKU005,USB Cable,Generic,Black,500,450,200
+SKU006,Phone Case,Samsung,Red,1500,1200,75
+SKU007,Power Bank,Anker,Black,3000,2800,30
+SKU008,Keyboard,Microsoft,White,4000,3500,40
+SKU009,Monitor Stand,Generic,Gray,2000,1800,15
+SKU010,Webcam,Logitech,Black,6000,5500,20

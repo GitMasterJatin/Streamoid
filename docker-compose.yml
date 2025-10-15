@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: streamoid-postgres
+    environment:
+      POSTGRES_DB: streamoid
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - streamoid-network
+
+  # Application
+  app:
+    build: .
+    container_name: streamoid-app
+    environment:
+      DATABASE_URL: "postgresql://postgres:password@postgres:5432/streamoid?schema=public"
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - streamoid-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  streamoid-network:
+    driver: bridge
